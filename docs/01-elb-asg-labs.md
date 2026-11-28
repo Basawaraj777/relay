@@ -263,7 +263,7 @@ To fix the user data, edit the launch template (**Actions → Modify template**,
 - Step 2: two **instance IDs** in **two AZs**, about 10 requests each. Cross-zone load balancing is **on by default for the ALB** (notes file 09).
 - Step 3: your messages are saved by different instances, yet everyone receives them live (through Redis).
 - Step 4: **Connection came from** = a `172.31.x.x` address (the ALB's private IP). **X-Forwarded-For** = your real public IP (notes file 03, section 6).
-- Step 5: Relay's page loads **directly from the instance**, skipping the ALB. That's the problem fixed in the next lab.
+- Step 5: Relay works **directly from the instance**, skipping the ALB. (Each instance's web container can forward API calls by itself, so one EC2 is a complete app.) Users skipping the load balancer is the problem fixed in the next lab.
 
 ---
 

@@ -137,8 +137,9 @@ async def cmd_whoami(request: Request, user: dict, **_):
         "Answered by": served_by(),
     }
     text = (
-        "The connection came from the load balancer, not from you. "
-        "Your real IP is the first address in X-Forwarded-For."
+        "The connection came from a proxy in front of this service (the load balancer, "
+        "or the instance's own nginx), not from you. Your real IP is the first address "
+        "in X-Forwarded-For."
         if xff
         else "No X-Forwarded-For header: you reached this service directly, without a load balancer."
     )
